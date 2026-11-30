@@ -173,6 +173,14 @@
     <string name="harita_bos">Henüz takımyıldız yok.</string>
     <string name="harita_ilerleme">%1$d/%2$d yıldız parlıyor</string>
     <string name="harita_ipucu">Bir yıldıza dokun, görevi aç.</string>
+    <string name="yildiz_bitti">tamamlandı</string>
+    <string name="yildiz_tekrar">tekrar bekliyor</string>
+    <string name="yildiz_yarim">yarım kaldı</string>
+    <string name="yildiz_acik">açık</string>
+    <string name="yildiz_kilitli">kilitli</string>
+    <string name="cv_beceriler">Beceriler</string>
+    <string name="hikaye_kopyala">Hikâyeyi kopyala</string>
+    <string name="defter_kaydedildi_ad">Defter kaydedildi: %1$s</string>
     <string name="defter_dosya_adi">cirak-defteri-%1$s.defter</string>
     <string name="defter_kaydedildi">Defter kaydedildi.</string>
     <string name="defter_kaydedilemedi">Defter kaydedilemedi.</string>

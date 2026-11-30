@@ -1,5 +1,38 @@
 # Değişiklik günlüğü
 
+## [0.2.0] – 2026-11-30 — Faz 2: Görünürlük
+
+### Yapılanlar
+- **Yıldız haritası (4.5):** Koyu gece gökyüzü tuvali; her modül bir takımyıldız ve takımyıldızlar
+  kaydırılabilir yatay sayfalar halinde. Biten görevin yıldızı modül renginde parlar (hale, parıltı ve
+  hafif nefes animasyonu), bitmemişler soluk kalır. İki ucu da bitmiş çizgiler belirginleşir, diğerleri
+  kesiklidir. Tekrar bekleyen (turuncu halka), yarım (halka) ve kilitli (kesikli halka) yıldızlar ayrı
+  çizilir. Yıldıza dokunmak görevi açar; her yıldız 48dp dokunma hedefi ve TalkBack etiketi taşır.
+  Yıldızı tanımlanmamış görevler (ör. başka paketten gelenler) R2 dizisiyle çakışmadan otomatik yerleşir.
+- **CV'm (4.4):** Bitmiş görevlerin `cv_satiri` değerleri tekilleştirilir ve ilk beceri etiketine göre
+  gruplanır; beceriler sıklığa (eşitlikte Türk alfabesine) göre çip olarak gösterilir; "Hepsini kopyala".
+  Brief'teki gibi ASCII etiketler (`ag-temelleri`) okunaklı Türkçeye çevrilir ("Ağ temelleri").
+- **Hikâyelerim (4.4):** Mülakat hikâyeleri modüllere göre; her biri tek dokunuşla kopyalanır.
+- **`.defter` dışa aktarma (5):** Ayarlar → *Defteri dışa aktar* ile istenen yere kaydedilir. Biçim
+  brief'teki gibidir; ek olarak her görevde `baslik`, `modul`, `tur`, `enerji` ve `tekrar_sayisi` yazılır
+  (Claude yeni bir sohbette yalnızca görev kimliğinden konuyu çıkaramaz). Saklanmayan giriş değerleri
+  (şifre, MAC…) veritabanında olmadığı için defterde de yer almaz.
+- **"Claude'dan yeni paket iste" (5.1):** Brief'teki istem, `{SPEC}` yerine `assets/cirak_format_v1.md` ve
+  `{DEFTER}` yerine defter JSON'u konarak panoya kopyalanır; `.defter` dosyası paylaşım sayfasıyla
+  paylaşılır (FileProvider). Ayarlar'da, Paketler'de ve "Tüm görevler bitti" ekranında.
+- **Tekrar kuyruğu (4.2) ve hafta sonu modu:** Faz 1'de çekirdekle gelmişti; bu fazda testlerle doğrulandı.
+
+### Testler
+- 104 test: Faz 1'in 94 testine ek olarak CV oluşturma, `.defter` biçimi (brief 5 ile alan alan),
+  harita hesabı, "Claude'dan yeni paket iste" uçtan uca (pano içeriği, paylaşım sayfası, FileProvider'dan
+  okunan dosya) ve hafta sonu oturumu (3 görevde kapanır, hafta içi yok, kapatılabilir).
+- 20 ekran görüntüsü testi (harita, CV'm ve Hikâyelerim eklendi).
+- Testlerin yakaladığı ve düzeltilen hatalar: otomatik yerleşimin dolu haritada çakışan yıldız üretmesi;
+  beceri sıralamasında eşitliğin Türk alfabesine göre yapılmaması.
+
+### Ertelenenler (Faz 3)
+- Haftalık A4 sayfa (PDF ve yazdır).
+
 ## [0.1.0] – 2026-11-30 — Faz 1: Çekirdek
 
 ### Yapılanlar

@@ -59,7 +59,12 @@ import com.eren.cirak.ui.harita.HaritaEkrani
 import com.eren.cirak.ui.karsilama.IzinEkrani
 import com.eren.cirak.ui.oynatici.OynaticiEkrani
 import com.eren.cirak.ui.paketler.IceAktarmaEkrani
+import com.eren.cirak.ui.paketler.IkincilEylem
 import com.eren.cirak.ui.paketler.PaketlerEkrani
+import com.eren.cirak.ui.ayarlar.Baslik
+import com.eren.cirak.ui.paylasim.DefterVeClaudeBolumu
+import com.eren.cirak.ui.paylasim.rememberClaudeIstegi
+import androidx.compose.material.icons.outlined.AutoAwesome as YildizSimgesi
 import com.eren.cirak.ui.tema.CirakTemasi
 import com.eren.cirak.ui.tema.karanlikMi
 import kotlinx.coroutines.Dispatchers
@@ -154,6 +159,7 @@ private fun AnaIskelet(konteyner: Konteyner, gelen: StateFlow<GelenIstek?>, gele
 
     val gorevAc: (String) -> Unit = { key -> nav.navigate(Rota.gorev(key)) }
     val mesaj: (String) -> Unit = { m -> kapsam.launch { snackbar.showSnackbar(m) } }
+    val claudeIstegi = rememberClaudeIstegi(mesaj)
 
     Scaffold(
         bottomBar = {
@@ -184,7 +190,7 @@ private fun AnaIskelet(konteyner: Konteyner, gelen: StateFlow<GelenIstek?>, gele
                 BugunEkrani(
                     gorevAc = gorevAc,
                     iceAktarmayaGit = { nav.navigate(Rota.ICE_AKTAR) { launchSingleTop = true } },
-                    yeniPaketIste = { nav.ustDuzeyeGit(Rota.PAKETLER) },
+                    yeniPaketIste = claudeIstegi,
                 )
             }
             composable(Rota.HARITA) { HaritaEkrani(gorevAc = gorevAc) }
@@ -193,9 +199,15 @@ private fun AnaIskelet(konteyner: Konteyner, gelen: StateFlow<GelenIstek?>, gele
                 PaketlerEkrani(
                     ayarlaraGit = { nav.navigate(Rota.AYARLAR) },
                     iceAktarmayaGit = { nav.navigate(Rota.ICE_AKTAR) { launchSingleTop = true } },
+                    ekButonlar = { IkincilEylem(stringResource(R.string.yeni_paket_iste), Icons.Outlined.YildizSimgesi, claudeIstegi) },
                 )
             }
-            composable(Rota.AYARLAR) { AyarlarEkrani(geri = { nav.popBackStack() }) }
+            composable(Rota.AYARLAR) {
+                AyarlarEkrani(
+                    geri = { nav.popBackStack() },
+                    veriBolumu = { DefterVeClaudeBolumu(mesaj) { Baslik(stringResource(R.string.ayarlar_veri)) } },
+                )
+            }
             composable(Rota.ICE_AKTAR) {
                 IceAktarmaEkrani(
                     kapat = { nav.popBackStack() },

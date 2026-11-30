@@ -15,6 +15,12 @@ import com.eren.cirak.ui.bugun.BugunIcerik
 import com.eren.cirak.ui.bugun.GorevKarti
 import com.eren.cirak.ui.bugun.HaftalikDurum
 import com.eren.cirak.ui.defter.DefterIcerik
+import com.eren.cirak.ui.harita.HaritaIcerik
+import com.eren.cirak.ui.harita.HaritaOlusturucu
+import com.eren.cirak.veri.CizgiEntity
+import com.eren.cirak.veri.GorevDurumu
+import com.eren.cirak.veri.YildizEntity
+import com.eren.cirak.veri.varlik
 import com.eren.cirak.ui.karsilama.IzinEkrani
 import com.eren.cirak.ui.oynatici.OynaticiIcerik
 import com.eren.cirak.ui.oynatici.SenaryoAdimi
@@ -226,3 +232,45 @@ fun Ayarlar16() = Koyu {
 @Preview(widthDp = W, heightDp = H)
 @Composable
 fun Izin17() = Koyu { IzinEkrani(onBitti = {}) }
+
+private fun ornekKayitlar(): List<DefterKaydi> = listOf(
+    "ag-03" to "03.12.2026 tarihinde ev ağımın ağ geçidini (192.168.1.1) ve bilgisayarımın IP adresini (192.168.1.20) belirledim.",
+    "windows-01" to "02.12.2026 tarihinde Görev Yöneticisi ile bilgisayarımın işlemci ve bellek kullanımını inceledim. Chrome 1,2 GB kullanıyordu.",
+    "ag-02" to "02.12.2026 tarihinde Windows bilgisayarımda ipconfig komutuyla IP adresini, alt ağ maskesini ve varsayılan ağ geçidini inceledim.",
+    "destek-02" to "01.12.2026 tarihinde \"internet çalışmıyor\" şikâyetini ele alan bir Help Desk canlandırmasını 8 puanla tamamladım.",
+    "ag-01" to "01.12.2026 tarihinde Samsung telefonumun ayarlarından ev ağındaki IP adresini (192.168.1.35) buldum.",
+).mapIndexed { i, (id, hikaye) ->
+    val g = OrnekVeri.gorev(id)
+    val m = OrnekVeri.paket.moduller.first { it.id == g.modul }
+    DefterKaydi("ag-temelleri-1/$id", g.baslik, m.id, m.ad, m.renk, SIMDI - i * 86_400_000L, hikaye, g.kanit.cvSatiri, g.kanit.beceriler)
+}
+
+@PreviewTest
+@Preview(widthDp = W, heightDp = H)
+@Composable
+fun Harita18() = Koyu {
+    val p = OrnekVeri.paket
+    val bitenler = setOf("ag-01", "ag-02", "ag-03", "ag-06")
+    val durumlar = p.gorevler.mapIndexed { i, g ->
+        val ilerleme = when {
+            g.id in bitenler -> IlerlemeEntity("ag-temelleri-1/${g.id}", "bitti", bitis = SIMDI)
+            g.id == "ag-04" -> IlerlemeEntity("ag-temelleri-1/${g.id}", "tekrar", tekrarSayisi = 1)
+            g.id == "ag-05" -> IlerlemeEntity("ag-temelleri-1/${g.id}", "yarim")
+            else -> null
+        }
+        GorevDurumu(g.varlik(p.bilgi.id, i), ilerleme, kilitli = g.id in setOf("ag-07", "ag-09"), paketSirasi = 0)
+    }
+    val yildizlar = p.moduller.flatMap { m -> m.takimyildiz!!.yildizlar.map { YildizEntity(m.id, "ag-temelleri-1/${it.gorev}", it.x, it.y) } }
+    val cizgiler = p.moduller.flatMap { m -> m.takimyildiz!!.cizgiler.map { (a, b) -> CizgiEntity(m.id, "ag-temelleri-1/$a", "ag-temelleri-1/$b") } }
+    HaritaIcerik(HaritaOlusturucu.olustur(durumlar, OrnekVeri.modulVarliklari, yildizlar, cizgiler), gorevAc = {}, parlama = false)
+}
+
+@PreviewTest
+@Preview(widthDp = W, heightDp = H)
+@Composable
+fun DefterCv19() = Koyu { DefterIcerik(ornekKayitlar(), gorevAc = {}, baslangicSekmesi = 1) }
+
+@PreviewTest
+@Preview(widthDp = W, heightDp = H)
+@Composable
+fun DefterHikayeler20() = Koyu { DefterIcerik(ornekKayitlar(), gorevAc = {}, baslangicSekmesi = 2) }

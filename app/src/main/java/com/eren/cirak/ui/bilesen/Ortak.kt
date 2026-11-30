@@ -171,7 +171,14 @@ fun BosDurum(simge: ImageVector, metin: String, modifier: Modifier = Modifier, a
 
 /** Gece gökyüzü hissi için soluk, sabit tohumlu bir yıldız alanı. */
 @Composable
-fun YildizliArkaPlan(modifier: Modifier = Modifier, yildizSayisi: Int = 70, tohum: Int = 18_30) {
+fun YildizliArkaPlan(
+    modifier: Modifier = Modifier,
+    yildizSayisi: Int = 70,
+    tohum: Int = 18_30,
+    /** 0–1: haritada arka plan, görev yıldızlarıyla karışmasın diye söndürülür. */
+    parlaklik: Float = 1f,
+    parlakYildizlar: Boolean = true,
+) {
     // Gündüz temasında yıldızlar beyaz zeminde toz gibi durur; yalnızca gece çizilir.
     if (!CirakRenkleri.ek.karanlik) return
     val renk = CirakRenkleri.ek.yildizSoluk
@@ -182,9 +189,9 @@ fun YildizliArkaPlan(modifier: Modifier = Modifier, yildizSayisi: Int = 70, tohu
     }
     Canvas(modifier.fillMaxSize().clearAndSetSemantics { }) {
         yildizlar.forEachIndexed { i, (x, y, b) ->
-            val parlakMi = i % 11 == 0
+            val parlakMi = parlakYildizlar && i % 11 == 0
             drawCircle(
-                color = if (parlakMi) parlak.copy(alpha = 0.55f) else renk,
+                color = if (parlakMi) parlak.copy(alpha = 0.55f * parlaklik) else renk.copy(alpha = renk.alpha * parlaklik),
                 radius = (if (parlakMi) 1.8f else 0.6f + b * 1.1f) * density,
                 center = Offset(x * size.width, y * size.height),
             )
