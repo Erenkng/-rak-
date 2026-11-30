@@ -1,0 +1,941 @@
+{
+  "format": "cirak",
+  "surum": 1,
+  "paket": {
+    "id": "ag-temelleri-1",
+    "ad": "Ev Ağını Tanı",
+    "aciklama": "Galaxy A55'in, Windows bilgisayarın ve modemin artık bir laboratuvar. Ev ağının temellerini (IP adresi, ağ geçidi, ping, DNS) ve bir Help Desk çalışanının ilk konuşmasını kendi elinle öğren.",
+    "paket_surumu": 1,
+    "yazar": "Claude",
+    "olusturulma": "2026-11-30",
+    "karsilama": "Merhaba Eren.\nBu senin ilk paketin. Telefonun, bilgisayarın ve modemin artık birer laboratuvar.\nHer akşam tek bir küçük görev. Acele yok, puan yok, kaçırılan gün yok.\nBaşlamak için Bugün ekranında nasıl hissettiğini seçmen yeterli.",
+    "haftalik_odak": "Ev ağını tanı: adresler, ağ geçidi ve ilk destek konuşması"
+  },
+  "moduller": [
+    {
+      "id": "ag",
+      "ad": "Ev Ağı",
+      "renk": "#5B8CFF",
+      "simge": "router",
+      "takimyildiz": {
+        "ad": "Ağ Kuşağı",
+        "yildizlar": [
+          {
+            "gorev": "ag-01",
+            "x": 0.1,
+            "y": 0.58
+          },
+          {
+            "gorev": "ag-02",
+            "x": 0.3,
+            "y": 0.5
+          },
+          {
+            "gorev": "ag-06",
+            "x": 0.22,
+            "y": 0.78
+          },
+          {
+            "gorev": "ag-03",
+            "x": 0.46,
+            "y": 0.38
+          },
+          {
+            "gorev": "ag-04",
+            "x": 0.36,
+            "y": 0.22
+          },
+          {
+            "gorev": "ag-05",
+            "x": 0.64,
+            "y": 0.42
+          },
+          {
+            "gorev": "ag-08",
+            "x": 0.52,
+            "y": 0.64
+          },
+          {
+            "gorev": "ag-07",
+            "x": 0.78,
+            "y": 0.62
+          },
+          {
+            "gorev": "ag-09",
+            "x": 0.88,
+            "y": 0.28
+          }
+        ],
+        "cizgiler": [
+          [
+            "ag-01",
+            "ag-02"
+          ],
+          [
+            "ag-01",
+            "ag-06"
+          ],
+          [
+            "ag-02",
+            "ag-03"
+          ],
+          [
+            "ag-03",
+            "ag-04"
+          ],
+          [
+            "ag-03",
+            "ag-05"
+          ],
+          [
+            "ag-03",
+            "ag-08"
+          ],
+          [
+            "ag-05",
+            "ag-07"
+          ],
+          [
+            "ag-05",
+            "ag-09"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "windows",
+      "ad": "Windows Bilgisayarın",
+      "renk": "#4FC3A1",
+      "simge": "desktop_windows",
+      "takimyildiz": {
+        "ad": "Pencere Üçgeni",
+        "yildizlar": [
+          {
+            "gorev": "windows-01",
+            "x": 0.28,
+            "y": 0.62
+          },
+          {
+            "gorev": "windows-02",
+            "x": 0.66,
+            "y": 0.3
+          },
+          {
+            "gorev": "windows-03",
+            "x": 0.74,
+            "y": 0.72
+          }
+        ],
+        "cizgiler": [
+          [
+            "windows-01",
+            "windows-02"
+          ],
+          [
+            "windows-02",
+            "windows-03"
+          ],
+          [
+            "windows-03",
+            "windows-01"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "destek",
+      "ad": "Help Desk Masası",
+      "renk": "#FFB86B",
+      "simge": "support_agent",
+      "takimyildiz": {
+        "ad": "Yardım Feneri",
+        "yildizlar": [
+          {
+            "gorev": "destek-01",
+            "x": 0.48,
+            "y": 0.8
+          },
+          {
+            "gorev": "destek-02",
+            "x": 0.44,
+            "y": 0.5
+          },
+          {
+            "gorev": "destek-03",
+            "x": 0.56,
+            "y": 0.2
+          }
+        ],
+        "cizgiler": [
+          [
+            "destek-01",
+            "destek-02"
+          ],
+          [
+            "destek-02",
+            "destek-03"
+          ]
+        ]
+      }
+    }
+  ],
+  "gorevler": [
+    {
+      "id": "ag-01",
+      "modul": "ag",
+      "baslik": "Telefonunun IP adresini bul",
+      "enerji": "yorgun",
+      "sure_dk": 10,
+      "tur": "giris",
+      "cihaz": [
+        "telefon"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda telefonunun ev ağındaki adresini (IP adresini) bulmuş olacaksın.",
+      "uyari": "Sadece bakıyoruz. Hiçbir ayarı değiştirme.",
+      "adimlar": [
+        "Telefonun evdeki Wi-Fi'a bağlı olsun.",
+        "**Ayarlar**'ı aç ve en alttaki **Telefon hakkında** bölümüne gir.",
+        "**Durum bilgisi** menüsüne dokun. (Adlar One UI sürümüne göre biraz farklı olabilir.)",
+        "**IP adresi** satırını bul. Birden fazla adres görebilirsin: noktalarla ayrılmış dört sayıdan oluşanı (ör. `192.168.1.35`) aşağıya yaz."
+      ],
+      "ipuclari": [
+        "Diğer yol: **Ayarlar → Bağlantılar → Wi-Fi**. Bağlı olduğun ağın yanındaki ⚙ simgesine dokun. IP adresini görmüyorsan aşağı kaydır ya da **Daha fazla** seçeneğine dokun.",
+        "Ev ağlarında adres çoğunlukla `192.168.` ile başlar. İçinde iki nokta üst üste (`:`) olan uzun adres IPv6'dır; şimdilik onu değil, noktalı olanı yaz."
+      ],
+      "aciklama": "IP adresi, cihazının ağdaki ev adresi gibidir. Modem, eve bağlanan her cihaza kendi listesinden bir adres verir; bunu yapan hizmete **DHCP** denir.\n`192.168.x.x` gibi adresler **özel (private) adreslerdir**: sadece evinin içinde geçerlidir, internetten görünmezler.\nHelp Desk'te bağlantı sorunlarında ilk sorulardan biri budur: \"Cihaz ağdan adres alabilmiş mi?\"",
+      "kontrol": {
+        "alanlar": [
+          {
+            "id": "ip",
+            "etiket": "Telefonunun IP adresi",
+            "desen": "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$",
+            "ornek": "192.168.1.35",
+            "saklanir": true
+          }
+        ],
+        "not_istemi": "Adresi ararken dikkatini çeken bir şey oldu mu? (İsteğe bağlı)"
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri",
+          "Android"
+        ],
+        "cv_satiri": "Android cihazlarda ağ ayarlarını ve IP yapılandırmasını inceleme",
+        "hikaye": "{tarih} tarihinde Samsung telefonumun ayarlarından ev ağındaki IP adresini ({giris.ip}) buldum. {not}"
+      }
+    },
+    {
+      "id": "ag-02",
+      "modul": "ag",
+      "baslik": "Bilgisayarında ipconfig çalıştır",
+      "enerji": "normal",
+      "sure_dk": 15,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda bilgisayarının IP adresini, alt ağ maskesini ve ağ geçidini tek bir komutla görmüş olacaksın.",
+      "adimlar": [
+        "Klavyede **Windows** tuşuna bas, `cmd` yaz ve **Komut İstemi**'ni aç.",
+        "Siyah pencereye `ipconfig` yaz ve **Enter**'a bas.",
+        "Bağlı olduğun bağdaştırıcıyı bul: kabloyla bağlıysan **Ethernet**, kablosuzsa **Kablosuz LAN bağdaştırıcısı Wi-Fi**.",
+        "Bu bağdaştırıcının altındaki üç satırı bul: **IPv4 Adresi**, **Alt Ağ Maskesi**, **Varsayılan Ağ Geçidi**."
+      ],
+      "ipuclari": [
+        "Komut İstemi açılmadıysa **Başlat** düğmesine sağ tıkla ve **Terminal**'i seç. `ipconfig` orada da çalışır.",
+        "\"Medya bağlantısı kesildi\" yazan bağdaştırıcılar kullanılmıyordur; altında adres yazanı ara. Satırlar İngilizce de olabilir: **IPv4 Address**, **Subnet Mask**, **Default Gateway**."
+      ],
+      "aciklama": "`ipconfig`, Windows'ta ağ ayarlarını gösteren temel komuttur ve Help Desk'te en sık kullanılan komutlardan biridir.\n**Alt ağ maskesi** (çoğunlukla `255.255.255.0`) hangi adreslerin aynı \"mahallede\" olduğunu söyler.\n**Varsayılan ağ geçidi** evin dışına açılan kapıdır, yani modemin adresidir.\nTelefonunla bilgisayarın aynı ağdaysa adreslerinin ilk üç sayısı büyük ihtimalle aynıdır.",
+      "kontrol": {
+        "liste": [
+          "Komut İstemi'ni açtım",
+          "ipconfig yazdım",
+          "IPv4 Adresi satırını buldum",
+          "Varsayılan Ağ Geçidi satırını buldum"
+        ],
+        "not_istemi": "Telefonunun adresiyle bilgisayarınınki arasında nasıl bir benzerlik var?",
+        "not_zorunlu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Windows",
+          "Ağ temelleri",
+          "Komut satırı"
+        ],
+        "cv_satiri": "Windows komut satırında ipconfig ile ağ yapılandırmasını görüntüleme",
+        "hikaye": "{tarih} tarihinde Windows bilgisayarımda ipconfig komutuyla IP adresini, alt ağ maskesini ve varsayılan ağ geçidini inceledim. {not}"
+      }
+    },
+    {
+      "id": "ag-06",
+      "modul": "ag",
+      "baslik": "Modemini incele, ama dokunma",
+      "enerji": "yorgun",
+      "sure_dk": 10,
+      "tur": "kesif",
+      "cihaz": [
+        "modem"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda modeminin ışıklarının ve etiketinin sana ne anlattığını tahmin edebileceksin.",
+      "uyari": "Hiçbir düğmeye basma, kablo çıkarma. Etiketteki **şifreleri buraya yazma**.",
+      "adimlar": [
+        "Modeminin önündeki ışıklara bak: hangileri sabit yanıyor, hangileri yanıp sönüyor, hangileri sönük?",
+        "Işıkların yanındaki simge ya da yazıları oku (ör. Power, DSL ya da İnternet, Wi-Fi, LAN).",
+        "Modemi yerinden oynatmadan arka ya da alt etiketine bak: marka, model ve bir yönetim adresi (ör. `192.168.1.1`) olabilir.",
+        "Gördüklerini kendi cümlelerinle aşağıya yaz."
+      ],
+      "ipuclari": [
+        "Genelde sabit yanan ışık \"bağlantı var\", yanıp sönen ışık \"veri akıyor\" demektir. Hiç yanmayan ya da kırmızı yanan ışık bir sorunun işareti olabilir.",
+        "Etikette bir IP adresi görürsen not et; ilerideki görevlerde bilgisayarından bulacağın ağ geçidi adresiyle karşılaştıracaksın."
+      ],
+      "aciklama": "Telefonla destek verirken kullanıcıya en sık sorulan sorulardan biri şudur: \"Modeminizin ışıkları nasıl yanıyor?\"\nIşıklar, cihazın kendi durumunu anlatma şeklidir. **İnternet/DSL** ışığı sönük ya da kırmızıysa sorun büyük ihtimalle hatta ya da internet sağlayıcısındadır. **Wi-Fi** ışığı sönükse kablosuz yayın kapalı olabilir.\nBu gözlemi yapabilmek, uzaktaki kullanıcının gözüyle görebilmek demektir.",
+      "kontrol": {
+        "not_istemi": "Hangi ışıklar yanıyor ve sence ne anlama geliyorlar? Etikette ne buldun? (Şifre yazma.)",
+        "en_az_karakter": 40
+      },
+      "kanit": {
+        "beceriler": [
+          "Donanım",
+          "Sorun giderme"
+        ],
+        "cv_satiri": "Modem durum göstergelerini yorumlayarak temel arıza tespiti yapma",
+        "hikaye": "{tarih} tarihinde ev modemimin durum ışıklarını ve etiketini inceledim. Gözlemim: {not}"
+      }
+    },
+    {
+      "id": "windows-01",
+      "modul": "windows",
+      "baslik": "Görev Yöneticisi'ni kısayolla aç",
+      "enerji": "yorgun",
+      "sure_dk": 5,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda bilgisayarın neyle meşgul olduğunu görmenin en hızlı yolunu bileceksin.",
+      "uyari": "Hiçbir işlemi sonlandırma; sadece bak.",
+      "adimlar": [
+        "Klavyede **Ctrl + Shift + Esc** tuşlarına birlikte bas.",
+        "Pencere küçük açıldıysa **Daha fazla ayrıntı**'ya tıkla.",
+        "**İşlemler** sekmesinde **CPU**, **Bellek** ve **Disk** sütunlarına bak.",
+        "**Bellek** sütun başlığına tıkla ve en çok bellek kullanan programı bul."
+      ],
+      "ipuclari": [
+        "Kısayol olmadıysa görev çubuğuna sağ tıkla ve **Görev Yöneticisi**'ni seç. **Ctrl + Alt + Delete** de olur.",
+        "Sütun başlığına bir kez tıklayınca liste o değere göre sıralanır; en üstteki satır en çok kullanandır."
+      ],
+      "aciklama": "Help Desk çağrılarının büyük kısmı \"bilgisayarım çok yavaş\" ya da \"program dondu\" diye başlar. İlk bakılan yer Görev Yöneticisi'dir: işlemciyi (**CPU**) ya da belleği (**RAM**) hangi programın doldurduğunu gösterir ve donan bir programı **Görevi sonlandır** ile kapatmanı sağlar.\n**Ctrl + Shift + Esc** kısayolunu ezbere bilmek küçük ama profesyonel bir alışkanlıktır.",
+      "kontrol": {
+        "liste": [
+          "Ctrl + Shift + Esc ile açtım",
+          "CPU, Bellek ve Disk sütunlarını gördüm",
+          "En çok bellek kullanan programı buldum"
+        ],
+        "not_istemi": "En çok bellek kullanan program hangisiydi?",
+        "not_zorunlu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Windows",
+          "Sorun giderme"
+        ],
+        "cv_satiri": "Windows Görev Yöneticisi ile işlemci ve bellek kullanımını analiz etme",
+        "hikaye": "{tarih} tarihinde Görev Yöneticisi ile bilgisayarımın işlemci ve bellek kullanımını inceledim. {not}"
+      }
+    },
+    {
+      "id": "ag-03",
+      "modul": "ag",
+      "baslik": "Modeminin adresini bul",
+      "enerji": "normal",
+      "sure_dk": 10,
+      "tur": "giris",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [
+        "ag-02"
+      ],
+      "hedef": "Bu görevin sonunda evinin internete açılan kapısının, yani modeminin adresini bileceksin.",
+      "adimlar": [
+        "Komut İstemi'ni aç ve yine `ipconfig` yaz.",
+        "Kullandığın bağdaştırıcının altındaki **Varsayılan Ağ Geçidi** değerini bul.",
+        "Bu adresi ve bilgisayarının kendi **IPv4 Adresi**'ni aşağıya yaz."
+      ],
+      "ipuclari": [
+        "Ağ geçidi adresi çoğunlukla `.1` ile biter: `192.168.1.1` ya da `192.168.0.1` gibi.",
+        "Ağ Geçidi satırı boşsa yanlış bağdaştırıcıya bakıyorsun. Bazen bu satırda önce uzun bir IPv6 adresi, hemen altında noktalı adres görünür; noktalı olanı yaz."
+      ],
+      "aciklama": "Varsayılan ağ geçidi, bilgisayarının \"bu adres benim ağımda değilse paketi kime vereyim?\" sorusunun cevabıdır. Evde bu cevap **modemdir**.\nModem, evin içindeki özel adreslerle internetteki tek genel adresin arasında çevirmenlik yapar; buna **NAT** denir.\nHelp Desk'te \"internet yok\" şikâyetinde ilk kontrol şudur: Kullanıcı ağ geçidine ulaşabiliyor mu?",
+      "kontrol": {
+        "alanlar": [
+          {
+            "id": "gecit",
+            "etiket": "Varsayılan ağ geçidi (modem)",
+            "desen": "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$",
+            "ornek": "192.168.1.1",
+            "saklanir": true
+          },
+          {
+            "id": "pc_ip",
+            "etiket": "Bilgisayarının IPv4 adresi",
+            "desen": "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$",
+            "ornek": "192.168.1.20",
+            "saklanir": true
+          }
+        ],
+        "not_istemi": "Modemin etiketindeki adresle aynı mı çıktı?"
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri",
+          "Windows"
+        ],
+        "cv_satiri": "Varsayılan ağ geçidi ve yerel IP adreslerini belirleme",
+        "hikaye": "{tarih} tarihinde ev ağımın ağ geçidini ({giris.gecit}) ve bilgisayarımın IP adresini ({giris.pc_ip}) belirledim. {not}"
+      }
+    },
+    {
+      "id": "destek-01",
+      "modul": "destek",
+      "baslik": "İlk soru ne olmalı?",
+      "enerji": "yorgun",
+      "sure_dk": 5,
+      "tur": "soru",
+      "cihaz": [
+        "kagit"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda bir destek görüşmesine nasıl başlanacağını bileceksin.",
+      "adimlar": [
+        "Bir Help Desk hattında çalıştığını düşün.",
+        "Soruyu oku ve en doğru ilk hamleyi seç."
+      ],
+      "ipuclari": [
+        "Doktor da önce ilaç yazmaz, önce sorar.",
+        "Sorunun kapsamını anlamadan yapılan her işlem yeni bir sorun çıkarabilir. Hangi seçenek bilgi topluyor?"
+      ],
+      "aciklama": "Help Desk'in altın kuralı: **önce anla, sonra çöz**.\nSorunun ne zaman başladığı ve tek bir cihazda mı yoksa bütün evde mi olduğu, sorunu nerede arayacağını belirler. Tek cihazdaysa cihaza, tüm cihazlardaysa modeme ya da internet sağlayıcısına bakarsın.\nSakin ve suçlamayan bir dil, kullanıcının sana doğru bilgi vermesini de kolaylaştırır.",
+      "kontrol": {
+        "soru": "Bir kullanıcı arıyor: \"Bilgisayarım internete bağlanmıyor!\" İyi bir Help Desk çalışanının ilk yapması gereken nedir?",
+        "secenekler": [
+          "Hemen modemi sıfırlamasını söylemek",
+          "Sakin kalıp soru sormak: Sorun ne zaman başladı, başka cihazlarda da var mı?",
+          "Bilgisayarı servise getirmesini istemek",
+          "Sorunun kullanıcıdan kaynaklandığını açıklamak"
+        ],
+        "dogru": [
+          1
+        ],
+        "coklu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Müşteri iletişimi",
+          "Sorun giderme"
+        ],
+        "cv_satiri": "Kullanıcı odaklı sorun tanımlama ve doğru soruyu sorma",
+        "hikaye": "{tarih} tarihinde bir destek görüşmesinde ilk adımın soru sormak olduğunu pekiştiren bir vakayı doğru çözdüm."
+      }
+    },
+    {
+      "id": "ag-04",
+      "modul": "ag",
+      "baslik": "Hangi adres kime ait?",
+      "enerji": "yorgun",
+      "sure_dk": 5,
+      "tur": "soru",
+      "cihaz": [
+        "kagit"
+      ],
+      "onkosul": [
+        "ag-03"
+      ],
+      "hedef": "Bu görevin sonunda IP adresi, ağ geçidi ve özel adres kavramlarını birbirinden ayırabileceksin.",
+      "adimlar": [
+        "Bir önceki görevde bulduğun adresleri hatırla.",
+        "Soruyu oku, acele etme."
+      ],
+      "ipuclari": [
+        "\"Ağ geçidi\" adını düşün: Evden dışarı çıkan kapı nerede duruyor?",
+        "`192.168.` ile başlayan adresler sadece evin içinde geçerlidir. Yani Google ya da internet sağlayıcın olamaz."
+      ],
+      "aciklama": "Ağ geçidi, ev ağındaki cihazların dışarı çıkarken kullandığı kapıdır ve evde bu kapı **modemdir**.\n`192.168.x.x` özel bir adrestir; internetteki sunucular bu adresleri kullanmaz. Telefonun da evde bir adres alır ama ağ geçidi değildir.",
+      "kontrol": {
+        "soru": "Bilgisayarının IP adresi `192.168.1.20`, varsayılan ağ geçidi `192.168.1.1`. Bu ikinci adres büyük ihtimalle neyin adresidir?",
+        "secenekler": [
+          "Google'ın sunucusunun",
+          "Evdeki modemin",
+          "Telefonunun",
+          "İnternet sağlayıcısının genel merkezinin"
+        ],
+        "dogru": [
+          1
+        ],
+        "coklu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri"
+        ],
+        "cv_satiri": "Özel IP adresleri ve varsayılan ağ geçidi kavramlarını uygulama",
+        "hikaye": "{tarih} tarihinde ağ geçidi ile özel IP adresi kavramlarını ayırt ettiğim bir soruyu doğru çözdüm."
+      }
+    },
+    {
+      "id": "ag-05",
+      "modul": "ag",
+      "baslik": "ping ile modemine seslen",
+      "enerji": "normal",
+      "sure_dk": 15,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc",
+        "modem"
+      ],
+      "onkosul": [
+        "ag-03"
+      ],
+      "hedef": "Bu görevin sonunda bir cihaza ulaşılabildiğini `ping` ile test edebileceksin.",
+      "adimlar": [
+        "Komut İstemi'ni aç.",
+        "`ping 192.168.1.1` yaz (kendi ağ geçidi adresini kullan) ve **Enter**'a bas.",
+        "Gelen dört satırdaki süreye bak: `süre=2ms` (İngilizcede `time=2ms`) gibi.",
+        "Şimdi `ping 8.8.8.8` yaz. Bu adres internetteki bir sunucudur.",
+        "İki sonucun sürelerini karşılaştır."
+      ],
+      "ipuclari": [
+        "Süre satırları `192.168.1.1 yanıtı: bayt=32 süre=1ms TTL=64` gibi görünür. Bazen `süre<1ms` yazar; bu \"1 milisaniyeden kısa\" demektir.",
+        "\"İstek zaman aşımına uğradı\" görürsen adresi doğru yazdığını kontrol et. Bazı cihazlar ping'e bilerek cevap vermez; bu her zaman arıza demek değildir."
+      ],
+      "aciklama": "`ping`, hedefe küçük bir \"orada mısın?\" paketi gönderir ve cevabın kaç milisaniyede döndüğünü ölçer.\nModem evin içinde olduğu için cevap genelde 1–5 ms'de gelir; internetteki `8.8.8.8` daha uzaktadır.\nHelp Desk'teki klasik sıra: önce ağ geçidine ping, sonra internete ping. Ağ geçidine ulaşılıyor ama internete ulaşılamıyorsa sorun büyük ihtimalle modemde ya da internet sağlayıcısındadır.",
+      "kontrol": {
+        "liste": [
+          "Modeme ping attım",
+          "8.8.8.8 adresine ping attım",
+          "İki sonucun süresini karşılaştırdım"
+        ],
+        "not_istemi": "Modem kaç ms'de, 8.8.8.8 kaç ms'de cevap verdi?",
+        "not_zorunlu": true
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri",
+          "Sorun giderme",
+          "Komut satırı"
+        ],
+        "cv_satiri": "ping ile yerel ağ ve internet bağlantısını test etme",
+        "hikaye": "{tarih} tarihinde ping ile önce modemime, sonra internetteki bir sunucuya bağlantıyı test ettim. Gözlemim: {not}"
+      }
+    },
+    {
+      "id": "windows-02",
+      "modul": "windows",
+      "baslik": "Bilgisayarının kimlik kartını çıkar",
+      "enerji": "normal",
+      "sure_dk": 10,
+      "tur": "giris",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda bilgisayarının adını ve Windows sürümünü bir destek çalışanının soracağı şekilde söyleyebileceksin.",
+      "adimlar": [
+        "Komut İstemi'ni aç ve `hostname` yaz. Çıkan ad, bilgisayarının ağdaki adıdır.",
+        "**Windows + R** tuşlarına bas, `winver` yaz ve **Enter**'a bas.",
+        "Açılan pencerede Windows'un adını (ör. Windows 11) ve **Sürüm** bilgisini (ör. 25H2) bul."
+      ],
+      "ipuclari": [
+        "`hostname` çalışmazsa **Ayarlar → Sistem → Hakkında** sayfasında **Cihaz adı** yazar.",
+        "winver penceresinde iki bilgi vardır: sürüm (ör. **Sürüm 25H2**) ve derleme numarası (ör. İşletim Sistemi Derlemesi 26200.xxxx). Sürüm olanı yaz."
+      ],
+      "aciklama": "Help Desk'te bir destek kaydı (ticket) açılırken ilk toplanan bilgiler kullanıcının adı, **bilgisayar adı** ve **işletim sistemi sürümüdür**.\nBilgisayar adı, cihazı ağda bulmak ya da ona uzaktan bağlanmak için kullanılır. Sürüm bilgisi ise sorunun bilinen bir güncellemeyle ilgili olup olmadığını anlamaya yarar.",
+      "kontrol": {
+        "alanlar": [
+          {
+            "id": "bilgisayar_adi",
+            "etiket": "Bilgisayar adı (hostname)",
+            "desen": "^[A-Za-z0-9][A-Za-z0-9-]{0,62}$",
+            "ornek": "DESKTOP-4K2J9QX",
+            "saklanir": true
+          },
+          {
+            "id": "windows_surumu",
+            "etiket": "Windows sürümü",
+            "ornek": "Windows 11, Sürüm 25H2",
+            "saklanir": true
+          }
+        ]
+      },
+      "kanit": {
+        "beceriler": [
+          "Windows",
+          "Destek süreci"
+        ],
+        "cv_satiri": "Destek kaydı için sistem bilgisi toplama (bilgisayar adı, işletim sistemi sürümü)",
+        "hikaye": "{tarih} tarihinde bilgisayarımın adını ({giris.bilgisayar_adi}) ve Windows sürümünü ({giris.windows_surumu}) bir destek kaydına yazar gibi topladım."
+      }
+    },
+    {
+      "id": "ag-08",
+      "modul": "ag",
+      "baslik": "Adresleri kim dağıtıyor?",
+      "enerji": "normal",
+      "sure_dk": 5,
+      "tur": "soru",
+      "cihaz": [
+        "kagit"
+      ],
+      "onkosul": [
+        "ag-01"
+      ],
+      "hedef": "Bu görevin sonunda cihazların ağa katılınca adreslerini nereden aldığını bileceksin.",
+      "adimlar": [
+        "Telefonunun IP adresini bulduğun görevi hatırla.",
+        "Soruyu oku ve cevabını seç."
+      ],
+      "ipuclari": [
+        "Eve gelen bir misafire oda numarasını kim verir? Evin kapısında duran cihazı düşün.",
+        "Bu hizmetin adı dört harfli bir kısaltmadır: Dinamik Ana Bilgisayar Yapılandırma Protokolü."
+      ],
+      "aciklama": "**DHCP**, ağa katılan cihazlara IP adresini, alt ağ maskesini, ağ geçidini ve DNS bilgisini otomatik olarak dağıtan hizmettir. Evde bu hizmeti modem verir.\nBir cihaz adres alamazsa Windows'ta `169.254.x.x` ile başlayan bir adres görürsün. Bu \"DHCP'ye ulaşamadım\" demektir ve Help Desk'te çok tanıdık bir ipucudur.",
+      "kontrol": {
+        "soru": "Telefonun eve gelince Wi-Fi'a bağlanıyor ve otomatik olarak `192.168.1.35` adresini alıyor. Bu adresi ona kim veriyor?",
+        "secenekler": [
+          "Telefonun kendisi rastgele seçiyor",
+          "Modemdeki DHCP hizmeti",
+          "Google hesabı",
+          "Samsung'un sunucuları"
+        ],
+        "dogru": [
+          1
+        ],
+        "coklu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri"
+        ],
+        "cv_satiri": "DHCP ile otomatik IP adreslemenin mantığını açıklayabilme",
+        "hikaye": "{tarih} tarihinde DHCP'nin ev ağında adresleri nasıl dağıttığına dair bir soruyu doğru çözdüm."
+      }
+    },
+    {
+      "id": "destek-02",
+      "modul": "destek",
+      "baslik": "Canlandırma: \"İnternetim çalışmıyor!\"",
+      "enerji": "normal",
+      "sure_dk": 10,
+      "tur": "senaryo",
+      "cihaz": [],
+      "onkosul": [
+        "destek-01"
+      ],
+      "hedef": "Bu görevin sonunda bir bağlantı şikâyetini baştan sona, sakin ve sistemli bir şekilde yönetmiş olacaksın.",
+      "adimlar": [
+        "Bir Help Desk hattında çalıştığını düşün. Telefon çalıyor.",
+        "Her cevapta kendine sor: Bu cevap sorunu anlamama yardım ediyor mu, yoksa tahmin mi yürütüyorum?",
+        "Sakin, nazik ve açık ol."
+      ],
+      "ipuclari": [
+        "Önce kapsam: Sorun tek cihazda mı, evdeki bütün cihazlarda mı?",
+        "Kullanıcının gözlemleri (ışıklar, hata mesajları) en değerli bilgindir. Çözemediğin sorunu kaydet ve doğru ekibe ilet."
+      ],
+      "aciklama": "Bu canlandırma gerçek bir Help Desk akışını izledi: **karşıla → kapsamı anla → gözlem iste → yorumla → güvenli bir adım dene → olmazsa kaydet ve yükselt**.\nTeknik bilgi kadar müşterinin kendini dinlenmiş hissetmesi de önemlidir. Kapanışta her zaman bir sonraki adımı ve mümkünse geçici bir çözümü söyle.",
+      "kontrol": {
+        "baslangic": "d1",
+        "gecme_puani": 6,
+        "dugumler": [
+          {
+            "id": "d1",
+            "musteri": "Alo, merhaba. İnternetim çalışmıyor! Yarın sabah önemli bir toplantım var, ne yapacağım?",
+            "secenekler": [
+              {
+                "metin": "Merhaba, hemen yardımcı olayım. Önce şunu sorayım: İnternet sadece bilgisayarınızda mı yok, telefonunuzda da mı?",
+                "puan": 2,
+                "geri_bildirim": "Sakin bir karşılama ve sorunun kapsamını anlamaya yönelik bir soru. Harika başlangıç.",
+                "sonraki": "d2"
+              },
+              {
+                "metin": "Modeminizi kapatıp açın, düzelir.",
+                "puan": 0,
+                "geri_bildirim": "Belki düzelir, ama sorunu anlamadan çözüm dayattın.",
+                "sonraki": "d1b"
+              },
+              {
+                "metin": "Bizim tarafta sorun yok, sizin bilgisayarınızdadır.",
+                "puan": 0,
+                "geri_bildirim": "Müşteri \"Ben de size soruyorum zaten!\" deyip telefonu kapattı. Kanıtsız ve suçlayıcı bir cevap, müşteriyi yalnız bırakır.",
+                "sonraki": null
+              }
+            ]
+          },
+          {
+            "id": "d1b",
+            "musteri": "Zaten iki kere kapatıp açtım, olmadı! Şimdi ne yapacağım?",
+            "secenekler": [
+              {
+                "metin": "Haklısınız, önce sizi dinlemeliydim. Sorun sadece bilgisayarda mı, telefonunuzda da mı?",
+                "puan": 1,
+                "geri_bildirim": "Hatanı fark edip toparladın. Dinlemeye dönmek doğru hamle.",
+                "sonraki": "d2"
+              },
+              {
+                "metin": "O zaman bilgisayarınız bozulmuştur.",
+                "puan": 0,
+                "geri_bildirim": "Kanıtsız bir hüküm. Müşteri telefonu kapattı.",
+                "sonraki": null
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "musteri": "Telefonumda da yok aslında. Wi-Fi'a bağlı görünüyor ama hiçbir şey açılmıyor.",
+            "secenekler": [
+              {
+                "metin": "Anladım. İki cihazda birden olduğuna göre sorun büyük ihtimalle modemde ya da hatta. Modeminizin ışıkları nasıl yanıyor, söyleyebilir misiniz?",
+                "puan": 2,
+                "geri_bildirim": "Doğru çıkarım: Birden fazla cihazda sorun varsa ortak noktaya, yani modeme bakılır.",
+                "sonraki": "d3"
+              },
+              {
+                "metin": "Telefonunuzu yeniden başlatın.",
+                "puan": 0,
+                "geri_bildirim": "İki cihazda birden sorun varken telefonu yeniden başlatmak büyük ihtimalle işe yaramaz. Ortak noktayı düşün.",
+                "sonraki": "d3"
+              },
+              {
+                "metin": "Bilgisayarınıza virüs bulaşmış olabilir.",
+                "puan": 0,
+                "geri_bildirim": "Telefonda da sorun var; virüs açıklaması uymuyor. Müşteriyi boşuna korkuttun.",
+                "sonraki": "d3"
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "musteri": "Işıklara bakıyorum... Power yeşil, Wi-Fi yanıp sönüyor ama İnternet yazan ışık kırmızı.",
+            "secenekler": [
+              {
+                "metin": "Teşekkürler, bu çok önemli bir bilgi. Kırmızı İnternet ışığı, modemin internet sağlayıcısına bağlanamadığını gösteriyor. Modemi kapatıp 30 saniye bekledikten sonra açabilir misiniz?",
+                "puan": 2,
+                "geri_bildirim": "Gözlemi yorumladın ve müşteriye bu adımı neden istediğini açıkladın.",
+                "sonraki": "d4"
+              },
+              {
+                "metin": "Wi-Fi şifrenizi değiştirmeniz gerekiyor.",
+                "puan": 0,
+                "geri_bildirim": "Wi-Fi tarafı çalışıyor görünüyor; sorun internet hattında. Şifre değiştirmek yeni bir sorun çıkarır.",
+                "sonraki": "d4"
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "musteri": "Kapatıp açtım, birkaç dakika bekledim. İnternet ışığı hâlâ kırmızı.",
+            "secenekler": [
+              {
+                "metin": "Denediğiniz için teşekkürler. Sorun hatta görünüyor; internet sağlayıcınız için bir arıza kaydı açıyorum ve kayıt numaranızı veriyorum. Toplantıya kadar telefonunuzun mobil verisini paylaşarak (hotspot) çalışabilirsiniz.",
+                "puan": 2,
+                "geri_bildirim": "Sorunu kaydettin, doğru yere yükselttin ve geçici bir çözüm verdin. Gerçek bir Help Desk kapanışı.",
+                "sonraki": null
+              },
+              {
+                "metin": "Yapacak bir şey yok, yarın tekrar arayın.",
+                "puan": 0,
+                "geri_bildirim": "Müşteri yardımsız kaldı. Çözemediğin sorunu kaydetmek ve doğru ekibe iletmek de senin işin.",
+                "sonraki": null
+              },
+              {
+                "metin": "Modemin arkasındaki reset deliğine 10 saniye basılı tutun.",
+                "puan": 0,
+                "geri_bildirim": "Sıfırlama, internet bağlantı bilgileri dahil modemin tüm ayarlarını silebilir ve işi kötüleştirebilir. Uzman onayı olmadan önerilmez.",
+                "sonraki": null
+              }
+            ]
+          }
+        ]
+      },
+      "kanit": {
+        "beceriler": [
+          "Müşteri iletişimi",
+          "Sorun giderme",
+          "Destek süreci"
+        ],
+        "cv_satiri": "Bağlantı sorunu senaryosunda müşteriyle iletişim, adım adım sorun giderme ve eskalasyon",
+        "hikaye": "{tarih} tarihinde \"internet çalışmıyor\" şikâyetini ele alan bir Help Desk canlandırmasını {puan} puanla tamamladım."
+      }
+    },
+    {
+      "id": "windows-03",
+      "modul": "windows",
+      "baslik": "Hatanın fotoğrafını çek: Win + Shift + S",
+      "enerji": "yorgun",
+      "sure_dk": 5,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [],
+      "hedef": "Bu görevin sonunda ekranın bir bölümünü anında yakalayıp paylaşabileceksin.",
+      "adimlar": [
+        "Ekranda herhangi bir pencere açık olsun.",
+        "**Windows + Shift + S** tuşlarına birlikte bas. Ekran kararır ve üstte küçük bir araç çubuğu çıkar.",
+        "Fareyle ekranın bir bölümünü seç.",
+        "**Paint**'i aç ve **Ctrl + V** ile yapıştır."
+      ],
+      "ipuclari": [
+        "Kısayol çalışmazsa Başlat menüsüne `Ekran Alıntısı Aracı` yaz.",
+        "Yakaladığın görüntü panoya kopyalanır; sağ altta çıkan bildirime tıklarsan düzenleyip kaydedebilirsin."
+      ],
+      "aciklama": "\"Hata mesajının ekran görüntüsünü gönderebilir misiniz?\" Help Desk'te en çok kurulan cümlelerden biridir. Bir ekran görüntüsü, uzun bir tariften daha hızlı ve daha doğrudur.\nKendin bir sorunu bildirirken de ekran görüntüsü eklemek, karşındakinin işini kolaylaştırır.",
+      "kontrol": {
+        "liste": [
+          "Win + Shift + S ile ekranın bir bölümünü seçtim",
+          "Görüntüyü Paint'e yapıştırdım"
+        ],
+        "not_zorunlu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Windows",
+          "Destek süreci"
+        ],
+        "cv_satiri": "Sorunları ekran görüntüsüyle belgeleme",
+        "hikaye": "{tarih} tarihinde Windows'ta Win + Shift + S ile ekran görüntüsü alıp paylaşmayı öğrendim. {not}"
+      }
+    },
+    {
+      "id": "ag-07",
+      "modul": "ag",
+      "baslik": "Modemin yönetim sayfasına gir, sadece bak",
+      "enerji": "enerjik",
+      "sure_dk": 25,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc",
+        "modem"
+      ],
+      "onkosul": [
+        "ag-03"
+      ],
+      "hedef": "Bu görevin sonunda modeminin yönetim sayfasını açmış ve ağına hangi cihazların bağlı olduğunu görmüş olacaksın.",
+      "uyari": "**Hiçbir ayarı değiştirme, Kaydet'e basma.** Modem şifresini bu uygulamaya yazma. Şifreyi bilmiyorsan zorlama; giriş ekranını görmen de yeterli.",
+      "adimlar": [
+        "Bilgisayarında tarayıcıyı aç.",
+        "Adres çubuğuna ağ geçidi adresini yaz (ör. `192.168.1.1`) ve **Enter**'a bas.",
+        "Tarayıcı \"bağlantınız gizli değil\" gibi bir uyarı verirse bu ev modemlerinde normaldir. **Gelişmiş**'e tıklayıp devam edebilirsin.",
+        "Giriş ekranını gör. Kullanıcı adı ve şifre modemin etiketinde ya da internet sağlayıcının belgelerinde olabilir.",
+        "Girebildiysen **Bağlı cihazlar**, **DHCP** ya da **LAN** gibi bir menü bul ve listeye bak. Hiçbir şeyi değiştirmeden çık."
+      ],
+      "ipuclari": [
+        "Sayfa açılmazsa adresin başına `http://` ekle: `http://192.168.1.1`. Adresi, ağ geçidini bulduğun görevdeki adresle karşılaştır.",
+        "Bağlı cihazlar listesinde telefonunu ara: adını (ör. Galaxy-A55) ya da daha önce bulduğun IP adresini."
+      ],
+      "aciklama": "Modemin yönetim sayfası, modemin içinde çalışan küçük bir web sitesidir; bu yüzden tarayıcıda ağ geçidi adresine gidince açılır. Tarayıcının uyarı vermesinin sebebi, modemin güvenlik sertifikasını kendi kendine imzalamasıdır.\nHelp Desk'te ayar değiştirmeden önce **sadece bakmayı** öğrenmek çok değerlidir: önce gözlem, sonra müdahale.\nBağlı cihazlar listesi, ağda kimlerin olduğunu görmenin en kolay yoludur.",
+      "kontrol": {
+        "liste": [
+          "Tarayıcıda ağ geçidi adresini açtım",
+          "Modemin giriş ekranını gördüm",
+          "Hiçbir ayarı değiştirmedim"
+        ],
+        "not_istemi": "Giriş yapabildin mi? Bağlı cihazlar listesinde kaç cihaz vardı?",
+        "not_zorunlu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri",
+          "Modem yönetimi"
+        ],
+        "cv_satiri": "Ev tipi modem/router yönetim arayüzünde bağlı cihaz ve DHCP bilgilerini inceleme",
+        "hikaye": "{tarih} tarihinde modemimin web yönetim arayüzüne eriştim ve hiçbir ayarı değiştirmeden ağa bağlı cihazları inceledim. {not}"
+      }
+    },
+    {
+      "id": "destek-03",
+      "modul": "destek",
+      "baslik": "İlk destek kaydını yaz",
+      "enerji": "normal",
+      "sure_dk": 15,
+      "tur": "kesif",
+      "cihaz": [
+        "kagit"
+      ],
+      "onkosul": [
+        "destek-02"
+      ],
+      "hedef": "Bu görevin sonunda bir sorunu, seni hiç tanımayan bir teknisyenin anlayacağı şekilde yazıya dökebileceksin.",
+      "adimlar": [
+        "Canlandırmadaki müşteriyi ya da kendi yaşadığın bir bilgisayar sorununu düşün.",
+        "İstersen önce kâğıt defterine taslak yaz.",
+        "Şu başlıklarla kısa bir kayıt yaz: **Kullanıcı**, **Sorun**, **Ne zaman başladı**, **Denenenler**, **Sonraki adım**.",
+        "Kısa ve net cümleler kullan; tahminlerini \"olabilir\" diye belirt."
+      ],
+      "ipuclari": [
+        "Örnek: \"Sorun: Evdeki tüm cihazlarda internet yok. Başlangıç: bu sabah. Denenenler: modem yeniden başlatıldı, İnternet ışığı hâlâ kırmızı. Sonraki adım: sağlayıcıya arıza kaydı.\"",
+        "Kaydı okuyan kişi müşteriyle hiç konuşmadı. Onun bilmesi gereken her şey yazıyor mu?"
+      ],
+      "aciklama": "Help Desk'te kayda geçmeyen iş, yapılmamış sayılır. İyi bir kayıt sorunu çözecek kişiye zaman kazandırır, aynı sorun tekrarlarsa çözümü hızlandırır ve senin ne kadar sistemli çalıştığını gösterir.\nKullandığın başlıklar (sorun, başlangıç, denenenler, sonraki adım) gerçek kayıt sistemlerindeki alanların aynısıdır.",
+      "kontrol": {
+        "not_istemi": "Kaydını yaz: Kullanıcı, Sorun, Ne zaman başladı, Denenenler, Sonraki adım",
+        "en_az_karakter": 80
+      },
+      "kanit": {
+        "beceriler": [
+          "Destek süreci",
+          "Yazılı iletişim"
+        ],
+        "cv_satiri": "Destek kayıtlarını (ticket) açık ve izlenebilir biçimde belgeleme",
+        "hikaye": "{tarih} tarihinde örnek bir destek kaydı yazdım:\n{not}"
+      }
+    },
+    {
+      "id": "ag-09",
+      "modul": "ag",
+      "baslik": "DNS: İnternetin telefon rehberi",
+      "enerji": "enerjik",
+      "sure_dk": 20,
+      "tur": "uygulama",
+      "cihaz": [
+        "pc"
+      ],
+      "onkosul": [
+        "ag-05"
+      ],
+      "hedef": "Bu görevin sonunda `google.com` gibi bir adın IP adresine nasıl çevrildiğini kendi gözünle görmüş olacaksın.",
+      "adimlar": [
+        "Komut İstemi'ni aç ve `nslookup google.com` yaz.",
+        "Çıktıda iki bölüm var: üstte sana cevap veren DNS sunucusu (**Sunucu**), altta google.com'un adı ve IP adresleri (**Ad**, **Addresses**).",
+        "Şimdi `ping google.com` yaz. İlk satırda köşeli parantez içinde hangi adrese gidildiğini gör.",
+        "Aynısını sevdiğin başka bir site için de dene."
+      ],
+      "ipuclari": [
+        "\"Yetkili olmayan yanıt\" yazması normaldir: Cevap, adresi önbellekten veren aracı bir sunucudan gelmiştir.",
+        "Sunucu adresi büyük ihtimalle modeminin adresidir (ör. `192.168.1.1`): Modem, DNS sorularını internet sağlayıcısına iletir."
+      ],
+      "aciklama": "İnsanlar adları, bilgisayarlar sayıları sever. **DNS** (Alan Adı Sistemi), `google.com` gibi adları IP adreslerine çeviren internetin telefon rehberidir.\nHelp Desk'te klasik bir test: `ping 8.8.8.8` çalışıyor ama `ping google.com` çalışmıyorsa internet var, **DNS çalışmıyor** demektir. Kullanıcı bunu \"internet yok\" diye anlatır, ama sorunun yeri bambaşkadır.",
+      "kontrol": {
+        "liste": [
+          "nslookup google.com çalıştırdım",
+          "Sunucu ve adres bölümlerini ayırt ettim",
+          "ping google.com ile gidilen adresi gördüm"
+        ],
+        "not_istemi": "google.com hangi adrese çevrildi? DNS sunucun kimdi?",
+        "not_zorunlu": false
+      },
+      "kanit": {
+        "beceriler": [
+          "Ağ temelleri",
+          "DNS",
+          "Komut satırı"
+        ],
+        "cv_satiri": "nslookup ile DNS çözümlemesini test etme",
+        "hikaye": "{tarih} tarihinde nslookup ve ping ile DNS'in alan adlarını IP adreslerine nasıl çevirdiğini inceledim. {not}"
+      }
+    }
+  ]
+}

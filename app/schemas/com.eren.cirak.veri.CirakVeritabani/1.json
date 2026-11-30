@@ -1,0 +1,430 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "6599b59fd92461402b66d2aa9e11a2b1",
+    "entities": [
+      {
+        "tableName": "paket",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `ad` TEXT NOT NULL, `aciklama` TEXT NOT NULL, `paketSurumu` INTEGER NOT NULL, `yazar` TEXT, `karsilama` TEXT, `haftalikOdak` TEXT, `eklenme` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aciklama",
+            "columnName": "aciklama",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "paketSurumu",
+            "columnName": "paketSurumu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "yazar",
+            "columnName": "yazar",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "karsilama",
+            "columnName": "karsilama",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "haftalikOdak",
+            "columnName": "haftalikOdak",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "eklenme",
+            "columnName": "eklenme",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "modul",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `ad` TEXT NOT NULL, `renk` TEXT NOT NULL, `simge` TEXT, `takimyildizAd` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ad",
+            "columnName": "ad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "renk",
+            "columnName": "renk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "simge",
+            "columnName": "simge",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "takimyildizAd",
+            "columnName": "takimyildizAd",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "yildiz",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`modulId` TEXT NOT NULL, `gorevKey` TEXT NOT NULL, `x` REAL NOT NULL, `y` REAL NOT NULL, PRIMARY KEY(`modulId`, `gorevKey`))",
+        "fields": [
+          {
+            "fieldPath": "modulId",
+            "columnName": "modulId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gorevKey",
+            "columnName": "gorevKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "x",
+            "columnName": "x",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "y",
+            "columnName": "y",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "modulId",
+            "gorevKey"
+          ]
+        }
+      },
+      {
+        "tableName": "cizgi",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`modulId` TEXT NOT NULL, `aKey` TEXT NOT NULL, `bKey` TEXT NOT NULL, PRIMARY KEY(`modulId`, `aKey`, `bKey`))",
+        "fields": [
+          {
+            "fieldPath": "modulId",
+            "columnName": "modulId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aKey",
+            "columnName": "aKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bKey",
+            "columnName": "bKey",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "modulId",
+            "aKey",
+            "bKey"
+          ]
+        }
+      },
+      {
+        "tableName": "gorev",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `paketId` TEXT NOT NULL, `modulId` TEXT NOT NULL, `sira` INTEGER NOT NULL, `baslik` TEXT NOT NULL, `enerji` TEXT NOT NULL, `sureDk` INTEGER NOT NULL, `tur` TEXT NOT NULL, `cihazJson` TEXT NOT NULL, `onkosulJson` TEXT NOT NULL, `hedef` TEXT NOT NULL, `uyari` TEXT, `adimlarJson` TEXT NOT NULL, `ipuclariJson` TEXT NOT NULL, `aciklama` TEXT NOT NULL, `kontrolJson` TEXT NOT NULL, `kanitJson` TEXT NOT NULL, `arsiv` INTEGER NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "paketId",
+            "columnName": "paketId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modulId",
+            "columnName": "modulId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sira",
+            "columnName": "sira",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baslik",
+            "columnName": "baslik",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enerji",
+            "columnName": "enerji",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sureDk",
+            "columnName": "sureDk",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tur",
+            "columnName": "tur",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cihazJson",
+            "columnName": "cihazJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onkosulJson",
+            "columnName": "onkosulJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hedef",
+            "columnName": "hedef",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uyari",
+            "columnName": "uyari",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "adimlarJson",
+            "columnName": "adimlarJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ipuclariJson",
+            "columnName": "ipuclariJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aciklama",
+            "columnName": "aciklama",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kontrolJson",
+            "columnName": "kontrolJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kanitJson",
+            "columnName": "kanitJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "arsiv",
+            "columnName": "arsiv",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_gorev_paketId",
+            "unique": false,
+            "columnNames": [
+              "paketId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_gorev_paketId` ON `${TABLE_NAME}` (`paketId`)"
+          },
+          {
+            "name": "index_gorev_modulId",
+            "unique": false,
+            "columnNames": [
+              "modulId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_gorev_modulId` ON `${TABLE_NAME}` (`modulId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "ilerleme",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`gorevKey` TEXT NOT NULL, `durum` TEXT NOT NULL, `deneme` INTEGER NOT NULL, `acilanIpucu` INTEGER NOT NULL, `acilis` INTEGER, `bitis` INTEGER, `sureDk` INTEGER, `puan` INTEGER, `notMetni` TEXT, `girislerJson` TEXT, `tekrarTarihi` TEXT, `tekrarSayisi` INTEGER NOT NULL, `sonIpucuAcilis` INTEGER, `yanlisSayisi` INTEGER NOT NULL, PRIMARY KEY(`gorevKey`))",
+        "fields": [
+          {
+            "fieldPath": "gorevKey",
+            "columnName": "gorevKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durum",
+            "columnName": "durum",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deneme",
+            "columnName": "deneme",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acilanIpucu",
+            "columnName": "acilanIpucu",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acilis",
+            "columnName": "acilis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bitis",
+            "columnName": "bitis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sureDk",
+            "columnName": "sureDk",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "puan",
+            "columnName": "puan",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notMetni",
+            "columnName": "notMetni",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "girislerJson",
+            "columnName": "girislerJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tekrarTarihi",
+            "columnName": "tekrarTarihi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tekrarSayisi",
+            "columnName": "tekrarSayisi",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sonIpucuAcilis",
+            "columnName": "sonIpucuAcilis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "yanlisSayisi",
+            "columnName": "yanlisSayisi",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "gorevKey"
+          ]
+        }
+      },
+      {
+        "tableName": "enerji_kaydi",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`tarih` TEXT NOT NULL, `enerji` TEXT NOT NULL, PRIMARY KEY(`tarih`))",
+        "fields": [
+          {
+            "fieldPath": "tarih",
+            "columnName": "tarih",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enerji",
+            "columnName": "enerji",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "tarih"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6599b59fd92461402b66d2aa9e11a2b1')"
+    ]
+  }
+}
