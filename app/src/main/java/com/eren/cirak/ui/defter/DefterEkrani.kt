@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.WorkOutline
 import androidx.compose.material3.Button
@@ -76,17 +77,22 @@ class DefterViewModel(k: Konteyner, varsayilanHikaye: String) : ViewModel() {
 }
 
 @Composable
-fun DefterEkrani(gorevAc: (String) -> Unit) {
+fun DefterEkrani(gorevAc: (String) -> Unit, haftalikSayfa: (() -> Unit)? = null) {
     val varsayilan = stringResource(R.string.varsayilan_hikaye)
     val vm = konteynerViewModel { DefterViewModel(it, varsayilan) }
     val kayitlar by vm.kayitlar.collectAsStateWithLifecycle()
-    DefterIcerik(kayitlar, gorevAc)
+    DefterIcerik(kayitlar, gorevAc, haftalikSayfa = haftalikSayfa)
 }
 
 /** Kanıt Defteri (CIRAK_BRIEF 4.4): Kayıtlar · CV'm · Hikâyelerim. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DefterIcerik(kayitlar: List<DefterKaydi>?, gorevAc: (String) -> Unit, baslangicSekmesi: Int = 0) {
+fun DefterIcerik(
+    kayitlar: List<DefterKaydi>?,
+    gorevAc: (String) -> Unit,
+    baslangicSekmesi: Int = 0,
+    haftalikSayfa: (() -> Unit)? = null,
+) {
     var sekme by rememberSaveable { mutableIntStateOf(baslangicSekmesi) }
     val snackbar = remember { SnackbarHostState() }
     Scaffold(
@@ -94,6 +100,13 @@ fun DefterIcerik(kayitlar: List<DefterKaydi>?, gorevAc: (String) -> Unit, baslan
             Column {
                 TopAppBar(
                     title = { Text(stringResource(R.string.nav_defter)) },
+                    actions = {
+                        if (haftalikSayfa != null) {
+                            IconButton(onClick = haftalikSayfa) {
+                                Icon(Icons.Outlined.Print, contentDescription = stringResource(R.string.ayarlar_haftalik_sayfa))
+                            }
+                        }
+                    },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                 )
                 PrimaryTabRow(selectedTabIndex = sekme, containerColor = MaterialTheme.colorScheme.background) {

@@ -4,6 +4,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.layout.fillMaxSize
 import com.android.tools.screenshot.PreviewTest
 import com.eren.cirak.alan.BildirimAyari
 import com.eren.cirak.alan.SecimSonucu
@@ -16,6 +18,15 @@ import com.eren.cirak.ui.bugun.GorevKarti
 import com.eren.cirak.ui.bugun.HaftalikDurum
 import com.eren.cirak.ui.defter.DefterIcerik
 import com.eren.cirak.ui.harita.HaritaIcerik
+import com.eren.cirak.ui.haftalik.HaftalikIcerik
+import com.eren.cirak.ui.haftalik.HaftalikSayfaCizici
+import com.eren.cirak.ui.haftalik.HaftalikSayfaIcerik
+import com.eren.cirak.ui.haftalik.haftalikSayfaVerisi
+import com.eren.cirak.ui.haftalik.sayfaMetinleri
+import com.eren.cirak.alan.HaftalikPlan
+import com.eren.cirak.alan.PlanAdayi
+import com.eren.cirak.veri.GorevDeposu
+import com.eren.cirak.veri.listeCoz
 import com.eren.cirak.ui.harita.HaritaOlusturucu
 import com.eren.cirak.veri.CizgiEntity
 import com.eren.cirak.veri.GorevDurumu
@@ -274,3 +285,42 @@ fun DefterCv19() = Koyu { DefterIcerik(ornekKayitlar(), gorevAc = {}, baslangicS
 @Preview(widthDp = W, heightDp = H)
 @Composable
 fun DefterHikayeler20() = Koyu { DefterIcerik(ornekKayitlar(), gorevAc = {}, baslangicSekmesi = 2) }
+
+@Composable
+private fun ornekHaftalikVeri(): com.eren.cirak.ui.haftalik.HaftalikSayfaVerisi {
+    val p = OrnekVeri.paket
+    val gorevVarliklari = p.gorevler.mapIndexed { i, g -> g.varlik(p.bilgi.id, i) }
+    val ilerlemeler = listOf(IlerlemeEntity("ag-temelleri-1/ag-01", "bitti", bitis = SIMDI))
+    val paketVarligi = PaketEntity(p.bilgi.id, p.bilgi.ad, p.bilgi.aciklama, 1, null, null, p.bilgi.haftalikOdak, 0)
+    val durumlar = GorevDeposu.durumlariHesapla(gorevVarliklari, ilerlemeler, listOf(paketVarligi))
+    val bugun = LocalDate.of(2026, 12, 2)
+    val adaylar = durumlar.map { d ->
+        PlanAdayi(d.gorev.key, d.gorev.modulId, d.paketSirasi, d.gorev.sira, d.enerji, d.gorev.sureDk, d.durum, d.tekrarTarihi,
+            listeCoz(d.gorev.onkosulJson), d.bitti)
+    }
+    val secilen = HaftalikPlan.oner(adaylar, bugun).map { key -> durumlar.first { it.gorev.key == key } }
+    val haftaBasi = HaftalikPlan.haftaBasi(bugun)
+    val icerik = HaftalikIcerik(
+        odak = p.bilgi.haftalikOdak,
+        haftaBasi = haftaBasi,
+        gorevler = secilen.map { it to OrnekVeri.modulVarliklari[it.gorev.modulId] },
+        enerjiler = mapOf(haftaBasi to Enerji.YORGUN, haftaBasi.plusDays(1) to Enerji.NORMAL),
+    )
+    return haftalikSayfaVerisi(icerik, bugun)
+}
+
+@PreviewTest
+@Preview(widthDp = W, heightDp = H)
+@Composable
+fun HaftalikSayfa21() = Koyu {
+    val bmp = HaftalikSayfaCizici.bitmap(ornekHaftalikVeri(), sayfaMetinleri(), 2f)
+    HaftalikSayfaIcerik(bmp.asImageBitmap(), hazir = true, geri = {}, onYazdir = {}, onPdf = {})
+}
+
+@PreviewTest
+@Preview(widthDp = 595, heightDp = 842)
+@Composable
+fun HaftalikSayfaA4_22() = Koyu {
+    val bmp = HaftalikSayfaCizici.bitmap(ornekHaftalikVeri(), sayfaMetinleri(), 2f)
+    androidx.compose.foundation.Image(bmp.asImageBitmap(), contentDescription = null, modifier = androidx.compose.ui.Modifier.fillMaxSize())
+}

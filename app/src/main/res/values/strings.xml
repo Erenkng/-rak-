@@ -197,4 +197,8 @@
     <string name="haftalik_sayfa_enerji">Bu haftanın enerjisi</string>
     <string name="haftalik_sayfa_tarih">%1$s – %2$s</string>
     <string name="haftalik_sayfa_gorev_yok">Önerilecek görev kalmadı. Claude\'dan yeni paket iste.</string>
+    <string name="haftalik_sayfa_ust">Çırak · Haftalık sayfa</string>
+    <string name="haftalik_sayfa_alt">Çırak · %1$s tarihinde hazırlandı · Önce sen dene.</string>
+    <string name="haftalik_sayfa_dosya">cirak-haftalik-%1$s.pdf</string>
+    <string name="haftalik_sayfa_onizleme">Haftalık sayfanın önizlemesi</string>
 </resources>

@@ -56,6 +56,7 @@ import com.eren.cirak.ui.ayarlar.AyarlarEkrani
 import com.eren.cirak.ui.bugun.BugunEkrani
 import com.eren.cirak.ui.defter.DefterEkrani
 import com.eren.cirak.ui.harita.HaritaEkrani
+import com.eren.cirak.ui.haftalik.HaftalikSayfaEkrani
 import com.eren.cirak.ui.karsilama.IzinEkrani
 import com.eren.cirak.ui.oynatici.OynaticiEkrani
 import com.eren.cirak.ui.paketler.IceAktarmaEkrani
@@ -194,7 +195,8 @@ private fun AnaIskelet(konteyner: Konteyner, gelen: StateFlow<GelenIstek?>, gele
                 )
             }
             composable(Rota.HARITA) { HaritaEkrani(gorevAc = gorevAc) }
-            composable(Rota.DEFTER) { DefterEkrani(gorevAc = gorevAc) }
+            composable(Rota.DEFTER) { DefterEkrani(gorevAc = gorevAc, haftalikSayfa = { nav.navigate(Rota.HAFTALIK_SAYFA) }) }
+            composable(Rota.HAFTALIK_SAYFA) { HaftalikSayfaEkrani(geri = { nav.popBackStack() }, mesaj = mesaj) }
             composable(Rota.PAKETLER) {
                 PaketlerEkrani(
                     ayarlaraGit = { nav.navigate(Rota.AYARLAR) },
@@ -205,7 +207,11 @@ private fun AnaIskelet(konteyner: Konteyner, gelen: StateFlow<GelenIstek?>, gele
             composable(Rota.AYARLAR) {
                 AyarlarEkrani(
                     geri = { nav.popBackStack() },
-                    veriBolumu = { DefterVeClaudeBolumu(mesaj) { Baslik(stringResource(R.string.ayarlar_veri)) } },
+                    veriBolumu = {
+                        DefterVeClaudeBolumu(mesaj, haftalikSayfa = { nav.navigate(Rota.HAFTALIK_SAYFA) }) {
+                            Baslik(stringResource(R.string.ayarlar_veri))
+                        }
+                    },
                 )
             }
             composable(Rota.ICE_AKTAR) {

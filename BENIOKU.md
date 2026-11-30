@@ -24,6 +24,9 @@ paketlerinden gelir. Paketleri Claude üretir:
 
 Uygulamanın internet izni yoktur. Analitik, reklam ya da hesap yoktur. Tüm veriler telefonda kalır.
 
+Kâğıtla çalışmayı sevenler için: **Defter → yazıcı simgesi** her hafta bir A4 sayfa üretir (haftanın
+odağı, 5 görev onay kutularıyla, enerji kutuları ve not satırları); yazdırılabilir ya da PDF kaydedilir.
+
 ## Telefona kurulum
 
 1. `cirak-x.y.z.apk` dosyasını telefonda aç ve istenirse "bilinmeyen uygulamaları yükleme" iznini ver.
@@ -40,6 +43,7 @@ Gereken: JDK 17+ ve Android SDK (compileSdk 37.2; AGP eksik parçaları kendisi 
 | `./gradlew testDebugUnitTest` | Birim, Room ve Robolectric uçtan uca testleri |
 | `./gradlew updateDebugScreenshotTest` | Ekran görüntülerini yeniden üretir (`app/src/screenshotTestDebug/reference/`) |
 | `./gradlew validateDebugScreenshotTest` | Ekranları kayıtlı görüntülerle karşılaştırır |
+| `./gradlew connectedDebugAndroidTest` | Cihaz/emülatör testleri (haftalık sayfanın PDF çıktısı) |
 
 Kod yapısı (`app/src/main/java/com/eren/cirak/`):
 

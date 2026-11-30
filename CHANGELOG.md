@@ -1,5 +1,32 @@
 # Değişiklik günlüğü
 
+## [0.3.0] – 2026-11-30 — Faz 3: Kâğıt köprüsü
+
+### Yapılanlar
+- **Haftalık A4 sayfa (PDF ve yazdır):** Başlıkta paketin `haftalik_odak` alanı ve haftanın tarih
+  aralığı; onay kutulu "Bu haftanın 5 görevi" (modül, enerji, süre, cihaz ve hedef cümlesiyle);
+  pazartesiden pazara "Bu haftanın enerjisi" kutuları (girilen enerjiler dolu, boşları kâğıtta
+  doldurmak için); sayfa sonuna kadar çizgili not satırları. Yazıcı dostu siyah-gri tasarım.
+  - Yazdır: Android `PrintManager` (yazdırma ekranında "PDF olarak kaydet" de vardır).
+  - PDF kaydet: `PdfDocument` ile tek sayfalık A4, istenen yere kaydedilir.
+  - Uygulamadaki önizleme PDF'le aynı çizim kodundan üretilir; gördüğün, basılanın aynısıdır.
+  - Erişim: Defter ekranının sağ üstündeki yazıcı simgesi ve Ayarlar → Defter ve Claude.
+- **Haftanın 5 görevi (`HaftalikPlan`):** Akşam seçim algoritmasının önceliklerini (bu hafta tekrar
+  zamanı gelenler, yarım kalan görev ve modül, paket sırası) enerjiden bağımsız uygular ve önerdiği
+  görevleri yapılmış sayarak devam eder; böylece kilidi açılacak görevler de (ör. `ag-02`'den sonra
+  `ag-03`) aynı haftaya girer.
+- **Paket güncelleme ve birleştirme (3.7):** Kuralların tamamı Faz 1'de gelmişti; bu fazda eksik kalan
+  durum da testle güvenceye alındı: bir sürümde çıkarılıp arşivlenen görev sonraki sürümde geri gelirse
+  arşivden çıkar ve ilerlemesi korunur; daha düşük sürüm "zaten yüklü" diye reddedilir.
+
+### Testler
+- 110 JVM/Robolectric testi (haftalık plan ve sayfa çizimi, arşivden geri dönüş eklendi). Sayfa çizimi
+  Robolectric'in yerel grafik modunda gerçekten piksele dökülerek sınanır.
+- 22 ekran görüntüsü testi (haftalık sayfa ekranı ve A4 sayfanın kendisi eklendi).
+- `app/src/androidTest`: PDF'in tek sayfalık A4 olarak üretilip `PdfRenderer` ile geri okunduğunu
+  doğrulayan cihaz testi. Robolectric `PdfDocument`'i desteklemediği için bu test bir cihazda ya da
+  emülatörde çalışır (`./gradlew connectedDebugAndroidTest`); bu ortamda yalnızca derlendiği doğrulandı.
+
 ## [0.2.0] – 2026-11-30 — Faz 2: Görünürlük
 
 ### Yapılanlar

@@ -176,4 +176,24 @@ class VeritabaniTest {
         assertEquals(listOf(EnerjiKaydiEntity("2026-12-01", "normal")), db.dao().enerjiKayitlari())
         assertTrue(gorevler.bugunEnerjiVarMi(bugun))
     }
+
+    @Test
+    fun `arsivlenen gorev yeni surumde geri gelirse arsivden cikar ve ilerlemesi korunur`() = runBlocking {
+        paketler.ilkPaketiYukle(ilkPaket)
+        gorevler.tamamla(key("ag-09"), "DNS'i öğrendim", null)
+        fun surum(n: Int) = ilkPaket.replace("\"paket_surumu\": 1", "\"paket_surumu\": $n")
+        val v2 = surum(2).let { it.substring(0, it.indexOf("    {\n      \"id\": \"ag-09\"")).trimEnd().removeSuffix(",") + "\n  ]\n}\n" }
+        assertTrue(paketler.uygula((paketler.onizle(v2) as Onizleme.Hazir).plan))
+        assertTrue(db.dao().gorev(key("ag-09"))!!.arsiv)
+
+        val o3 = paketler.onizle(surum(3)) as Onizleme.Hazir
+        assertEquals(0, o3.plan.yeniGorevSayisi)
+        assertEquals(15, o3.plan.guncellenenGorevSayisi)
+        assertTrue(o3.plan.arsivlenecek.isEmpty())
+        assertTrue(paketler.uygula(o3.plan))
+        assertFalse(db.dao().gorev(key("ag-09"))!!.arsiv)
+        assertTrue(gorevler.durumlar.first().first { it.gorev.key == key("ag-09") }.bitti)
+        // Düşük sürüm reddedilir.
+        assertTrue(paketler.onizle(surum(2)) is Onizleme.ZatenYuklu)
+    }
 }

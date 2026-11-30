@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -124,13 +125,14 @@ fun rememberDefterKaydetme(mesaj: (String) -> Unit): () -> Unit {
 
 /** Ayarlar'daki "Defter ve Claude" bölümü. */
 @Composable
-fun DefterVeClaudeBolumu(mesaj: (String) -> Unit, baslik: @Composable () -> Unit) {
+fun DefterVeClaudeBolumu(mesaj: (String) -> Unit, haftalikSayfa: () -> Unit, baslik: @Composable () -> Unit) {
     val claudeIstegi = rememberClaudeIstegi(mesaj)
     val kaydet = rememberDefterKaydetme(mesaj)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         baslik()
         EylemSatiri(Icons.Outlined.AutoAwesome, R.string.yeni_paket_iste, R.string.ayarlar_yeni_paket_alt, claudeIstegi)
         EylemSatiri(Icons.Outlined.SaveAlt, R.string.ayarlar_defter_disa, R.string.ayarlar_defter_disa_alt, kaydet)
+        EylemSatiri(Icons.Outlined.Print, R.string.ayarlar_haftalik_sayfa, R.string.ayarlar_haftalik_sayfa_alt, haftalikSayfa)
     }
 }
 
