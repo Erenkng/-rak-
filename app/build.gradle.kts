@@ -25,7 +25,7 @@ android {
     signingConfigs {
         // Kişisel, yan yüklenen bir uygulama: tüm derlemeler aynı anahtarla imzalanır ki
         // yeni APK eskisinin üzerine GÜNCELLEME olarak kurulabilsin ve defter silinmesin.
-        // Ayrıntı: imza/BENIOKU.md
+        // Ayrıntı: imza/README.md
         create("cirak") {
             storeFile = rootProject.file("imza/cirak.jks")
             storePassword = "cirak-imza"

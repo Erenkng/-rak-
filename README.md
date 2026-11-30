@@ -30,7 +30,7 @@ odağı, 5 görev onay kutularıyla, enerji kutuları ve not satırları); yazd�
 ## Telefona kurulum
 
 1. `cirak-x.y.z.apk` dosyasını telefonda aç ve istenirse "bilinmeyen uygulamaları yükleme" iznini ver.
-2. Yeni sürümler eskisinin üzerine kurulur; defterin silinmez (bkz. [`imza/BENIOKU.md`](imza/BENIOKU.md)).
+2. Yeni sürümler eskisinin üzerine kurulur; defterin silinmez (bkz. [`imza/README.md`](imza/README.md)).
 3. Bildirimler geç gelirse: *Ayarlar → Pil → Arka plan kullanım sınırları → Uyutulmayan uygulamalar → Çırak*.
 
 ## Geliştirme
